@@ -4,6 +4,7 @@
 [![PyPI](https://img.shields.io/pypi/v/abelfeed-jobright.svg)](https://pypi.org/project/abelfeed-jobright/)
 [![Python](https://img.shields.io/pypi/pyversions/abelfeed-jobright.svg)](https://pypi.org/project/abelfeed-jobright/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Glama MCP Score](https://glama.ai/mcp/servers/abelfeed/jobright-jobs-api/badges/score.svg)](https://glama.ai/mcp/servers/abelfeed/jobright-jobs-api)
 
 Open-source Python client, CLI (`jobright-fetch`), and Model Context Protocol (MCP) manifest for querying Jobright.ai tech job listings and company funding intelligence (salaries, Remote/Hybrid/Onsite work models, H1B sponsorship status, direct apply URLs, and funding stage).
 
