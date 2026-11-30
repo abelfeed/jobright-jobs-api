@@ -1,22 +1,26 @@
-# Jobright Jobs Fast API - Python Client, CLI & MCP
+# Jobright Jobs API (Python SDK, CLI & MCP)
 
-Lightweight Python client & CLI to extract live **Jobright.ai tech job listings & company funding intelligence** (salaries, Remote/Hybrid/Onsite work models, H1B sponsorship status, direct apply links, funding stage, total funding) with zero headless browsers or hidden compute fees.
+[![CI](https://github.com/abelfeed/jobright-jobs-api/actions/workflows/ci.yml/badge.svg)](https://github.com/abelfeed/jobright-jobs-api/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/abelfeed-jobright.svg)](https://pypi.org/project/abelfeed-jobright/)
+[![Python](https://img.shields.io/pypi/pyversions/abelfeed-jobright.svg)](https://pypi.org/project/abelfeed-jobright/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Backed by the hosted [`abelfeed/jobright-jobs-fast-api`](https://apify.com/abelfeed/jobright-jobs-fast-api) Apify Actor (**$1.10-$1.80 / 1,000 jobs all-inclusive**, ~2s per 20 jobs, $5/mo free Apify credits to test).
+Open-source Python client, CLI (`jobright-fetch`), and Model Context Protocol (MCP) manifest for querying Jobright.ai tech job listings and company funding intelligence (salaries, Remote/Hybrid/Onsite work models, H1B sponsorship status, direct apply URLs, and funding stage).
 
-## Quickstart (Python & CLI)
+## Installation
 
 ```bash
 pip install abelfeed-jobright
-export APIFY_TOKEN="your_apify_token"   # Free account: https://apify.com/abelfeed/jobright-jobs-fast-api
-jobright-fetch --titles "Software Engineer,Backend Engineer" --country US --work-model Remote --days-ago 7 --max-results 50
+export APIFY_TOKEN="your_apify_token"
 ```
+
+## Python Usage
 
 ```python
 from abelfeed_jobright import JobrightClient
 
-jr = JobrightClient()
-jobs = jr.fetch(
+client = JobrightClient()
+jobs = client.fetch(
     job_titles=["Software Engineer"],
     country="US",
     work_model="Remote",
@@ -27,16 +31,40 @@ jobs = jr.fetch(
 print(jobs[0]["jobTitle"], jobs[0]["company"]["name"], jobs[0]["salaryDesc"])
 ```
 
-## Use directly in Claude Desktop, Claude Code, Cursor or VS Code (MCP)
+## CLI Usage
 
-Connect Apify's official hosted MCP server with this Actor preloaded:
+```bash
+jobright-fetch --titles "Software Engineer,Backend Engineer" --country US --work-model Remote --days-ago 7 --max-results 50
+```
+
+## MCP Server (Claude Desktop / Cursor / VS Code)
+
+Registered on the Official MCP Registry as `io.github.abelfeed/jobright-jobs` (see [server.json](server.json)):
 
 ```json
 {
   "mcpServers": {
     "abelfeed-jobright": {
-      "url": "https://mcp.apify.com/?tools=abelfeed/jobright-jobs-fast-api"
+      "url": "https://mcp.apify.com/?tools=abelfeed/jobright-jobs-fast-api",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
     }
   }
 }
 ```
+
+## Development & Testing
+
+```bash
+pip install -e . pytest
+pytest -v
+```
+
+## Hosted Backend & Security
+
+This package is a thin MIT-licensed wrapper around the hosted Apify Actor [`abelfeed/jobright-jobs-fast-api`](https://apify.com/abelfeed/jobright-jobs-fast-api). See [SECURITY.md](SECURITY.md) for vulnerability disclosure and OIDC Trusted Publishing details.
+
+## License
+
+MIT - see [LICENSE](LICENSE).

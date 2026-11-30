@@ -4,13 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "abelfeed-jobright"
-version = "0.1.1"
-description = "Lightweight Python client & CLI for Jobright.ai job listings (Salaries, Work Models, H1B Status, Apply Links, Company Funding) via Apify."
+version = "0.1.2"
+description = "Python SDK, CLI, and MCP client for Jobright.ai tech job listings and company funding metadata."
 readme = "README.md"
 license = "MIT"
+authors = [{ name = "Abelfeed" }]
 requires-python = ">=3.10"
 dependencies = ["apify-client>=1.8.0"]
 keywords = ["jobright", "jobs", "recruiting", "remote-jobs", "h1b", "salary", "company-funding", "apify", "mcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
 
 [project.scripts]
 jobright-fetch = "abelfeed_jobright.cli:main"
@@ -18,3 +27,7 @@ jobright-fetch = "abelfeed_jobright.cli:main"
 [project.urls]
 Homepage = "https://apify.com/abelfeed/jobright-jobs-fast-api"
 Repository = "https://github.com/abelfeed/jobright-jobs-api"
+Issues = "https://github.com/abelfeed/jobright-jobs-api/issues"
+
+[tool.setuptools.packages.find]
+include = ["abelfeed_jobright*"]
