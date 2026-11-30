@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.abelfeed/jobright-jobs",
+  "title": "Abelfeed Jobright Tech Jobs MCP",
+  "description": "Live US and remote tech job listings and salary signals from Jobright.ai via Apify.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/abelfeed/jobright-jobs-api",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=abelfeed/jobright-jobs-fast-api",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token in format: Bearer apify_api_...",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
